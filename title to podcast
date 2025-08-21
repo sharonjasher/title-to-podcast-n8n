@@ -1,0 +1,151 @@
+{
+  "name": "Titletopodcast",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -112,
+        0
+      ],
+      "id": "d942b348-6c41-4a1f-823f-a882bfd8ec3d",
+      "name": "Telegram Trigger",
+      "webhookId": "40ba1ea8-a653-4db8-a797-58a4363d0763",
+      "credentials": {
+        "telegramApi": {
+          "id": "IzVVl6v0oJjmMB6y",
+          "name": "JCSDIGITECH_AI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=write a one page summary for below title : {{ $json.message.text }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a skilled content writer and able to generate a very good one page summary. \n\nWrite a very informative details in the summary to rad whole concept in short\n\nuse the bullet format and add the reference link if we have"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        80,
+        0
+      ],
+      "id": "22cfdb9e-bcd8-4f75-9e95-08aab886080c",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        192,
+        208
+      ],
+      "id": "53303031-76d1-4b59-85d9-4aaa53e57e24",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "mwBSN5tOdzw5chSd",
+          "name": "Sharon API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "https://docs.google.com/document/d/18fqrJpLQ_VS2rWuCTi9UO9ls5B1wi6AlNhfTLSD26ZU/edit?tab=t.0",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "insert",
+              "text": "={{ $json.text }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        432,
+        0
+      ],
+      "id": "c3c9eb44-3692-4704-9c27-428f39b5f422",
+      "name": "Update a document",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "foac9kZ23jOIE8hk",
+          "name": "Google Docs account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Update a document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "dad84088-3145-4392-98b9-38f2d1aa30b8",
+  "meta": {
+    "instanceId": "190fb5071ca3fe86f93b972bc98e47e4fd0322cb80f0739d20c765c8fdaaa2d2"
+  },
+  "id": "UQcx1p9rl3IOsPJn",
+  "tags": []
+}
